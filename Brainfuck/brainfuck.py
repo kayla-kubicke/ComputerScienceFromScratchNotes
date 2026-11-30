@@ -33,12 +33,14 @@ class Brainfuck:
         with open(file_name, "r") as text_file:
             self.source_code: str = text_file.read()
 
+    # Combines the responsibilities of the tokenizer, parser, and the runtime environment into a
+    # single method.
     def execute(self):
         # Setup state
 
         # An array that mimics the ticket tape. Each cell may be empty or contain a single
         # character, in this case an unsigned integer.
-        # Keep in mind that Brainfuck only reads and writes (raw, ) integers and converts
+        # Keep in mind that Brainfuck only reads and writes (raw) integers and converts
         # the integer with the "." command into
         # Also, the max "ticket tape" length (size). A true turning machine
         # would have an infinitely long tape (or array).
@@ -109,6 +111,10 @@ class Brainfuck:
     # Otherwise do the reverse
     def find_bracket_match(self, start: int, forward: bool) -> int:
         # Book touches on it, just could use stack, obviously.
+        # Also, one could cache the locations to improve performance.
+        # (But, what is the ideal way to do this? Hm... just a map where the
+        # opening bracket's index is the key and the closing bracket's index is the value?
+        # One should never experience a collision given the circumstances... But is it overkill?)
         in_between_brackets = 0
         direction = 1 if forward else -1
         location = start + direction
@@ -127,13 +133,21 @@ class Brainfuck:
         return start
 
 # Simulate a 1 byte unsigned integer
+# Mimics Brainfuck's cell value limitation.
+# "Python's int type is of arbitrary precision..."
+    # Python's int type cannot overflow, just continues to grab mor bytes.
+        # (Isn't that kinda dangerous?)
+        # Well, it did pose an issue until a size limit was implemented (4300 digits).
 def clamp0_255_wraparound(num: int) -> int:
+    # 8-bit unsigned integers return to 0 after exceeding 255.
+    # For "," cases, any number greater than 255 will become 0, yeah? Does this matter?
     if num > 255:
         return 0
+    #
     elif num < 0:
         return 255
     else:
         return num
 
-# Best enjoyed kinda loud at 4 AM while diving to my nonsoft hands job:
-# https://www.youtube.com/watch?v=MXB6rHTkDfM
+# <3 <3 < 3 wind advisory today <3 <3 <3
+# https://www.youtube.com/watch?v=ks_qOI0lzho
