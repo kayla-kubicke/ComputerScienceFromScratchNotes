@@ -43,7 +43,22 @@ class Brainfuck:
         # Also, the max "ticket tape" length (size). A true turning machine
         # would have an infinitely long tape (or array).
         cells: list[int] = [0] * 30000
+
+        # The cell index maintains an index that is manipulated by the following two
+        # instructions: "<" and ">".
+        # Why is it important?
+        # The cell index controls loops.
+            # If the instruction index hits a closing bracket:
+                # If the cell index is nonzero, the instruction index returns to the opening bracket;
+                # restarts the loop.
+            # If the instruction index hits an opening bracket:
+                # If the cell index is zero, the instruction index moves to the closing bracket;
+                # skips over the loop.
         cell_index = 0
+
+        # The instruction index maintains the index that contains the current instruction.
+        # Unless the instruction is a bracket and the cell index conditions are met,
+        # the instruction index is always incremented by 1 after an instruction is executed.
         instruction_index = 0
         # Keep going as long as there are potential instructions left
         while instruction_index < len(self.source_code):
@@ -74,7 +89,6 @@ class Brainfuck:
                 # *Raw - uninterpreted, untyped**
                 # ** !!! Personal note: Use these terms in relation to the layer of abstraction you
                 # are working on or you'll sound like a dumbass !!!
-                # https://www.youtube.com/watch?v=0bcIjILqORM
                 case ".":
                     print(chr(cells[cell_index]), end='', flush=True)
                 # Reads value of current cell.
@@ -120,3 +134,6 @@ def clamp0_255_wraparound(num: int) -> int:
         return 255
     else:
         return num
+
+# Best enjoyed kinda loud at 4 AM while diving to my nonsoft hands job:
+# https://www.youtube.com/watch?v=MXB6rHTkDfM
