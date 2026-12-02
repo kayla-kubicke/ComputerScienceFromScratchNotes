@@ -135,19 +135,50 @@ class Brainfuck:
 # Simulate a 1 byte unsigned integer
 # Mimics Brainfuck's cell value limitation.
 # "Python's int type is of arbitrary precision..."
-    # Python's int type cannot overflow, just continues to grab mor bytes.
+    # Python's int type cannot overflow, just continues to grab more bytes.
         # (Isn't that kinda dangerous?)
         # Well, it did pose an issue until a size limit was implemented (4300 digits).
 def clamp0_255_wraparound(num: int) -> int:
     # 8-bit unsigned integers return to 0 after exceeding 255.
     # For "," cases, any number greater than 255 will become 0, yeah? Does this matter?
     if num > 255:
-        return 0
+        return 0 # 33
     #
     elif num < 0:
         return 255
     else:
         return num
 
-# <3 <3 < 3 wind advisory today <3 <3 <3
-# https://www.youtube.com/watch?v=ks_qOI0lzho
+# Apparently, python runs .txt the same as .bf...?
+# Eh, just updated the file extension to .bf anyway.
+
+# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
+# 56
+# 8
+# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
+# 255
+# ÿ
+# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
+# 256
+
+# No wrapping occurs? OR wrapping occurs and since the updated integer is between
+# 1-31 you can see what the hell is going on.
+
+# https://www.ascii-code.com/
+# What if I update the code... change 0 to 33.
+
+# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
+# 256
+# !
+# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
+# 277
+#
+# Wouldn't one want the difference between 255 and the given number and wrap accordingly?
+# ?:/
+# ...and I've fallen into a wormhole.
+
+
+
+
+# Wait... is that a Don Hertzfeldt reference???
+# https://youtu.be/W1TBRU9tVfs?si=lHqHAD7cD6gDQjNz&t=1346
