@@ -142,7 +142,7 @@ def clamp0_255_wraparound(num: int) -> int:
     # 8-bit unsigned integers return to 0 after exceeding 255.
     # For "," cases, any number greater than 255 will become 0, yeah? Does this matter?
     if num > 255:
-        return 0 # 33
+        return 33
     #
     elif num < 0:
         return 255
@@ -172,13 +172,18 @@ def clamp0_255_wraparound(num: int) -> int:
 # !
 # .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
 # 277
-#
+# ! # Oops, I didn't include this in the original note. :|
+
 # Wouldn't one want the difference between 255 and the given number and wrap accordingly?
 # ?:/
 # ...and I've fallen into a wormhole.
+    # Okay, so...
+        # Typically, a GENERAL (?) compiler would simply apply true modulo arithmetic... (floored modulo, Euclidean modulo)
+            # Which is to say, the wrap behavior would "naturally" occur because the
+            # compiler would convert the given integer into bits, and since only 8 are assigned,
+            # only the first 8 would be retained. One could say it's truncated.
 
-
-
-
-# Wait... is that a Don Hertzfeldt reference???
-# https://youtu.be/W1TBRU9tVfs?si=lHqHAD7cD6gDQjNz&t=1346
+       # But, a (typical) bf program reads digits one at a time (starting at the leftmost digit)
+       # converts it to it's ASCII value, and adds them together to get the value.
+       # This results in the true modulo arithmetic value although the algorithm to obtain it
+       # is certainly different than "just keep the first 8 bits".
