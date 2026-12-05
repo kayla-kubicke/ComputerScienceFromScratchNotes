@@ -140,14 +140,20 @@ class Brainfuck:
         # Well, it did pose an issue until a size limit was implemented (4300 digits).
 def clamp0_255_wraparound(num: int) -> int:
     # 8-bit unsigned integers return to 0 after exceeding 255.
-    # For "," cases, any number greater than 255 will become 0, yeah? Does this matter?
     if num > 255:
-        return 33
-    #
+        return num % 255
     elif num < 0:
-        return 255
+        return abs(num) % 255
     else:
         return num
+
+#     if num > 255 or num < 0:
+#         return abs(num) % 255
+#     else:
+#         return num
+
+
+
 
 # Apparently, python runs .txt the same as .bf...?
 # Eh, just updated the file extension to .bf anyway.
@@ -176,14 +182,12 @@ def clamp0_255_wraparound(num: int) -> int:
 
 # Wouldn't one want the difference between 255 and the given number and wrap accordingly?
 # ?:/
+#
 # ...and I've fallen into a wormhole.
     # Okay, so...
-        # Typically, a GENERAL (?) compiler would simply apply true modulo arithmetic... (floored modulo, Euclidean modulo)
-            # Which is to say, the wrap behavior would "naturally" occur because the
-            # compiler would convert the given integer into bits, and since only 8 are assigned,
-            # only the first 8 would be retained. One could say it's truncated.
+        # Typically, languages use '%' to provide the remainder, which respects the signs of the operands.
+        # "True mathematical modulo" which ignores* signs, always provides a positive result.
+        # *You know what I'm saying...
 
-       # But, a (typical) bf program reads digits one at a time (starting at the leftmost digit)
-       # converts it to it's ASCII value, and adds them together to get the value.
-       # This results in the true modulo arithmetic value although the algorithm to obtain it
-       # is certainly different than "just keep the first 8 bits".
+# New ear worm:
+# https://www.youtube.com/watch?v=hK1aco_gdjs
