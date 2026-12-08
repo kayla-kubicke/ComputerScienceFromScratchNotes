@@ -140,54 +140,18 @@ class Brainfuck:
         # Well, it did pose an issue until a size limit was implemented (4300 digits).
 def clamp0_255_wraparound(num: int) -> int:
     # 8-bit unsigned integers return to 0 after exceeding 255.
-    if num > 255:
-        return num % 255
-    elif num < 0:
+    if num > 255 or num < 0:
         return abs(num) % 255
     else:
         return num
 
-#     if num > 255 or num < 0:
-#         return abs(num) % 255
-#     else:
-#         return num
 
+# Two tests currently failing:
+    # test_cell_size
+        # AssertionError: '32 bit cells\n' != '8 bit cells\n'
+    # test_beer
+        # AssertionError: '99 B[23 chars]all\n\nTake one down and pass it around\n98 Bo[10000 chars]\n\n' != '99 B[23 chars]all\n99 Bottles of beer\nTake one down and pas[11772 chars]\n\n'
+        # Diff is 12642 characters long. Set self.maxDiff to None to see it.
 
-
-
-# Apparently, python runs .txt the same as .bf...?
-# Eh, just updated the file extension to .bf anyway.
-
-# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
-# 56
-# 8
-# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
-# 255
-# ÿ
-# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
-# 256
-
-# No wrapping occurs? OR wrapping occurs and since the updated integer is between
-# 1-31 you can see what the hell is going on.
-
-# https://www.ascii-code.com/
-# What if I update the code... change 0 to 33.
-
-# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
-# 256
-# !
-# .../Brainfuck % python3 __main__.py Examples/just_print_something.bf
-# 277
-# ! # Oops, I didn't include this in the original note. :|
-
-# Wouldn't one want the difference between 255 and the given number and wrap accordingly?
-# ?:/
-#
-# ...and I've fallen into a wormhole.
-    # Okay, so...
-        # Typically, languages use '%' to provide the remainder, which respects the signs of the operands.
-        # "True mathematical modulo" which ignores* signs, always provides a positive result.
-        # *You know what I'm saying...
-
-# New ear worm:
-# https://www.youtube.com/watch?v=hK1aco_gdjs
+# Need more of my poison for your algorithm?
+# https://www.youtube.com/watch?v=Ggi9JqR8DvI
