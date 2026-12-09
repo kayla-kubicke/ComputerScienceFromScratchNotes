@@ -145,6 +145,14 @@ def clamp0_255_wraparound(num: int) -> int:
     else:
         return num
 
+#     if num > 255:
+#         return 0 # 33
+#     #
+#     elif num < 0:
+#         return 255
+#     else:
+#         return num
+
 
 # Two tests currently failing:
     # test_cell_size
@@ -153,5 +161,5 @@ def clamp0_255_wraparound(num: int) -> int:
         # AssertionError: '99 B[23 chars]all\n\nTake one down and pass it around\n98 Bo[10000 chars]\n\n' != '99 B[23 chars]all\n99 Bottles of beer\nTake one down and pas[11772 chars]\n\n'
         # Diff is 12642 characters long. Set self.maxDiff to None to see it.
 
-# Need more of my poison for your algorithm?
-# https://www.youtube.com/watch?v=Ggi9JqR8DvI
+# All tests pass if clamp0_255_wraparound(num: int) -> int is returned to the
+# original version. Hm...
