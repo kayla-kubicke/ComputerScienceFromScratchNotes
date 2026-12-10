@@ -146,7 +146,7 @@ def clamp0_255_wraparound(num: int) -> int:
         return num
 
 #     if num > 255:
-#         return 0 # 33
+#         return 0
 #     #
 #     elif num < 0:
 #         return 255
@@ -163,3 +163,8 @@ def clamp0_255_wraparound(num: int) -> int:
 
 # All tests pass if clamp0_255_wraparound(num: int) -> int is returned to the
 # original version. Hm...
+
+# https://www.youtube.com/watch?v=zNcxtQLF39A
+# Thankfully, fuzz with recursion is lethal.
+
+# AH why does this change the cell width of the interpreter??? Ugh...
