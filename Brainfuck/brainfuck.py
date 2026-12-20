@@ -141,12 +141,18 @@ class Brainfuck:
 def clamp0_255_wraparound(num: int) -> int:
     # 8-bit unsigned integers return to 0 after exceeding 255.
     if num > 255 or num < 0:
-        return abs(num) % 255
+        returnNum = abs(num) % 255
+        print(type(returnNum)) # This is just an int, right?? Otherwise it wouldn't return...
+        # But, it expands causing the test_cell_size failure... yeah?
+        # I'm guessing that's what is going on.
+        # blah.bit_length()
+        # sys.to_bytes(num, signed=True)
+        return returnNum
     else:
         return num
 
 #     if num > 255:
-#         return 0
+#         return 0 # 33
 #     #
 #     elif num < 0:
 #         return 255
@@ -164,7 +170,12 @@ def clamp0_255_wraparound(num: int) -> int:
 # All tests pass if clamp0_255_wraparound(num: int) -> int is returned to the
 # original version. Hm...
 
-# https://www.youtube.com/watch?v=zNcxtQLF39A
-# Thankfully, fuzz with recursion is lethal.
+# I think my OS update pointed `python3` to 3.9.whatever and now breaks on line 68.
+# So, I need to fix that before I do anything else.
 
-# AH why does this change the cell width of the interpreter??? Ugh...
+
+# I'd like to be Toad. :)
+# https://www.youtube.com/shorts/SbjRW0wIgsM
+# Also, speaking of hot chocolate, I recently tried this stuff and it was
+# pretty awesome. Had some nice sleep with kind dreams afterwards, too. (And a PNW business.)
+# https://hostdefense.com/products/mycobrew-cocoa?variant=39915286921261# Brainfuck/brainfuck.py
