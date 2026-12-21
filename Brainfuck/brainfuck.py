@@ -209,4 +209,4 @@ def clamp0_255_wraparound(num: int) -> int:
 # I smell and look like I've been working on my car all day.
 # (¬_¬)
 # But, winter weather advisory! The snowflakes are so big.
-# Lost power for a second... and again. Just going to push and get ready for a outage.
+# Lost power for a second... and again. Just going to push and get ready for an outage.
