@@ -140,42 +140,73 @@ class Brainfuck:
         # Well, it did pose an issue until a size limit was implemented (4300 digits).
 def clamp0_255_wraparound(num: int) -> int:
     # 8-bit unsigned integers return to 0 after exceeding 255.
-    if num > 255 or num < 0:
-        returnNum = abs(num) % 255
-        print(type(returnNum)) # This is just an int, right?? Otherwise it wouldn't return...
-        # But, it expands causing the test_cell_size failure... yeah?
-        # I'm guessing that's what is going on.
-        # blah.bit_length()
-        # sys.to_bytes(num, signed=True)
-        return returnNum
-    else:
-        return num
+#     if  num > 255 or num < 0:
+#         returnNum = abs(num) % 255
+# #         print(type(returnNum)) # This is just an int, right?? Otherwise it wouldn't return...
+# #         # But, it expands causing the test_cell_size failure... yeah?
+# #         # I'm guessing that's what is going on.
+# #         print(returnNum.bit_length())
+# #         # 256's length is 1
+# #         #
+# #         print(returnNum)
+# #         return returnNum
+#         print(num.bit_length())
+#         return num
+#     else:
+#         print(num.bit_length())
+#         return num
 
 #     if num > 255:
+# #         print(num.bit_length())
 #         return 0 # 33
-#     #
 #     elif num < 0:
+# #         print(num.bit_length())
 #         return 255
 #     else:
+# #         print(num.bit_length())
 #         return num
 
 
 # Two tests currently failing:
-    # test_cell_size
-        # AssertionError: '32 bit cells\n' != '8 bit cells\n'
-    # test_beer
-        # AssertionError: '99 B[23 chars]all\n\nTake one down and pass it around\n98 Bo[10000 chars]\n\n' != '99 B[23 chars]all\n99 Bottles of beer\nTake one down and pas[11772 chars]\n\n'
-        # Diff is 12642 characters long. Set self.maxDiff to None to see it.
+
+# FF..
+# ======================================================================
+# FAIL: test_beer (__main__.BrainfuckTestCase.test_beer)
+# ----------------------------------------------------------------------
+# Traceback (most recent call last):
+#   File "/Users/ghostbaby/Code/Personal/ComputerScienceFromScratch/tests/test_brainfuck.py", line 60, in test_beer
+#     self.assertEqual(program_output, expected)
+# AssertionError: '99 B[23 chars]all\n\nTake one down and pass it around\n98 Bo[10000 chars]\n\n' != '99 B[23 chars]all\n99 Bottles of beer\nTake one down and pas[11772 chars]\n\n'
+# Diff is 12642 characters long. Set self.maxDiff to None to see it.
+#
+# ======================================================================
+# FAIL: test_cell_size (__main__.BrainfuckTestCase.test_cell_size)
+# ----------------------------------------------------------------------
+# Traceback (most recent call last):
+#   File "/Users/ghostbaby/Code/Personal/ComputerScienceFromScratch/tests/test_brainfuck.py", line 54, in test_cell_size
+#     self.assertEqual(program_output, expected)
+# AssertionError: '32 bit cells\n' != '8 bit cells\n'
+# - 32 bit cells
+# ? ^^
+# + 8 bit cells
+# ? ^
 
 # All tests pass if clamp0_255_wraparound(num: int) -> int is returned to the
 # original version. Hm...
 
-# I think my OS update pointed `python3` to 3.9.whatever and now breaks on line 68.
+# I think my OS update pointed `python3` to 3.9.whatever and now breaks on line 68, because of match.
 # So, I need to fix that before I do anything else.
 
+# Hm... okay. `brew list --versions | grep "^python"`
+# Lists a python version greater than 3.10.whatever
+# So that's fine.
+# homebrew binaries are the first directory listed on PATH
+# So, just manually calling the correct version. Whatever. ("homebrew doesn't' let you link python3?")
 
-# I'd like to be Toad. :)
-# https://www.youtube.com/shorts/SbjRW0wIgsM
-# Also, speaking of hot chocolate, I recently tried this stuff and it was
-# pretty awesome. Had some nice sleep with kind dreams afterwards, too. (And a PNW business.)
-# https://hostdefense.com/products/mycobrew-cocoa?variant=39915286921261# Brainfuck/brainfuck.py
+
+# Just put chains on my tires; was dumb and didn't put on gloves.
+# Don't have lava soap.
+# I smell and look like I've been working on my car all day.
+# (¬_¬)
+# But, winter weather advisory! The snowflakes are so big.
+# Lost power for a second... and again. Just going to push and get ready for a outage.
