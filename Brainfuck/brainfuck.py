@@ -139,7 +139,7 @@ class Brainfuck:
         # (Isn't that kinda dangerous?)
         # Well, it did pose an issue until a size limit was implemented (4300 digits).
 def clamp0_255_wraparound(num: int) -> int:
-    # Trying to build wraparound... still fails beer test.
+    # Fails beer test.
     # Updated code drops the repeated line??? Why???
 
     # F...
@@ -155,10 +155,7 @@ def clamp0_255_wraparound(num: int) -> int:
     # ----------------------------------------------------------------------
     # Ran 4 tests in 0.151s
 
-    # Original modulo calculation was wrong; should have been 256 not 255.
-    # As to say, 256 should return a 0 remainder.
-    # (Why do I do anything?)
-    # https://www.youtube.com/watch?v=QmBwdeF50N8
+    # So... somehow this code is effecting the looping of the repeated line.
 
     num = abs(num) % 256
 
@@ -173,3 +170,11 @@ def clamp0_255_wraparound(num: int) -> int:
 #     else:
 # #         print(num.bit_length())
 #         return num
+
+
+# I wrote a poem.
+# Kitten Carousel
+# It's just a few pages
+# but it shows
+# that what you're exposed to
+# is all you'll ever know.
