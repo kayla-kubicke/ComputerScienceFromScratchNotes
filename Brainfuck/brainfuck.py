@@ -139,42 +139,31 @@ class Brainfuck:
         # (Isn't that kinda dangerous?)
         # Well, it did pose an issue until a size limit was implemented (4300 digits).
 def clamp0_255_wraparound(num: int) -> int:
-    # Fails beer test.
-    # Updated code drops the repeated line??? Why???
+    # My confusion comes from the code using this function for three commands.
 
-    # F...
-    # ======================================================================
-    # FAIL: test_beer (__main__.BrainfuckTestCase.test_beer)
-    # ----------------------------------------------------------------------
-    # Traceback (most recent call last):
-    #   File "/.../ComputerScienceFromScratch/Brainfuck/../tests/test_brainfuck.py", line 60, in test_beer
-    #     self.assertEqual(program_output, expected)
-    # AssertionError: '99 B[23 chars]all\n\nTake one down and pass it around\n98 Bo[10000 chars]\n\n' != '99 B[23 chars]all\n99 Bottles of beer\nTake one down and pas[11772 chars]\n\n'
-    # Diff is 12642 characters long. Set self.maxDiff to None to see it.
-    #
-    # ----------------------------------------------------------------------
-    # Ran 4 tests in 0.151s
+    # For `+` and `-`, the value only increments or decrements by 1 so wraparound
+    # is respected with the original code.
+    # For `,` the method works as a clamp (saturation) instead of a wraparound; it's a simplification
+    # and the tests never touch it.
+    # I think (?) I could build out a separate wraparound method and the tests would pass?*
+        # * Well, yes-ish, because the tests did not cover `,` so it would be meaningless.
+        # I'd need to add tests that cover `,` to say this.
 
-    # So... somehow this code is effecting the looping of the repeated line.
+    # Regarding: return abs(num) % 256
+    # Works fine for 0 to inf.
+    # Issues arise when negatives are introduced; see notes below.
 
-    num = abs(num) % 256
+        if num > 255:
+             return abs(num) % 256
+        elif num < 0:
+            # NO.
+            # ... Brainfuck % python3.12 __main__.py Examples/just_print_something.bf
+            #  -1
+            #  1
+            # # !!! -1 needs to wrap back to 255 !!!
+             return abs(256 + num) % 256
+        else:
+            return num
 
-    return num
-
-#     if num > 255:
-# #         print(num.bit_length())
-#         return 0 # 33
-#     elif num < 0:
-# #         print(num.bit_length())
-#         return 255
-#     else:
-# #         print(num.bit_length())
-#         return num
-
-
-# I wrote a poem.
-# Kitten Carousel
-# It's just a few pages
-# but it shows
-# that what you're exposed to
-# is all you'll ever know.
+    # The method no longer clamps and all tests pass.
+    # Hm... more elegant way to do this?
