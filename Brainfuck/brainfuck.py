@@ -154,13 +154,8 @@ def clamp0_255_wraparound(num: int) -> int:
     # Issues arise when negatives are introduced; see notes below.
 
         if num > 255:
-             return abs(num) % 256
+             return num % 256 # Def don't need that.
         elif num < 0:
-            # NO.
-            # ... Brainfuck % python3.12 __main__.py Examples/just_print_something.bf
-            #  -1
-            #  1
-            # # !!! -1 needs to wrap back to 255 !!!
              return abs(256 + num) % 256
         else:
             return num
