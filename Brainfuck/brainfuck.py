@@ -132,33 +132,10 @@ class Brainfuck:
         print(f"Error: could not find match for {start_bracket} at {start}.")
         return start
 
-# Simulate a 1 byte unsigned integer
-# Mimics Brainfuck's cell value limitation.
-# "Python's int type is of arbitrary precision..."
-    # Python's int type cannot overflow, just continues to grab more bytes.
-        # (Isn't that kinda dangerous?)
-        # Well, it did pose an issue until a size limit was implemented (4300 digits).
+# Simulates a 1 byte unsigned integer
+# NOTE: method no longer clamps.
 def clamp0_255_wraparound(num: int) -> int:
-    # My confusion comes from the code using this function for three commands.
+    if num < 0:
+        num = abs(256 + num)
 
-    # For `+` and `-`, the value only increments or decrements by 1 so wraparound
-    # is respected with the original code.
-    # For `,` the method works as a clamp (saturation) instead of a wraparound; it's a simplification
-    # and the tests never touch it.
-    # I think (?) I could build out a separate wraparound method and the tests would pass?*
-        # * Well, yes-ish, because the tests did not cover `,` so it would be meaningless.
-        # I'd need to add tests that cover `,` to say this.
-
-    # Regarding: return abs(num) % 256
-    # Works fine for 0 to inf.
-    # Issues arise when negatives are introduced; see notes below.
-
-        if num > 255:
-             return num % 256 # Def don't need that.
-        elif num < 0:
-             return abs(256 + num) % 256
-        else:
-            return num
-
-    # The method no longer clamps and all tests pass.
-    # Hm... more elegant way to do this?
+    return num % 256
